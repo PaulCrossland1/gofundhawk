@@ -6,40 +6,56 @@
 
 html,
 body {
+  width: 100%;
   height: 100%;
-  background: #ffffff;
+  overflow: hidden;
+  background: #08080c;
 }
 
-.center-stage {
-  min-height: 100vh;
+.dvd-stage {
+  position: relative;
   width: 100vw;
-  display: grid;
-  place-items: center;
-  padding: 24px;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #141422 0%, #08080c 72%);
 }
 
 .hawk-link {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: inline-block;
   line-height: 0;
-  border-radius: 50%;
-  outline-offset: 8px;
-  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2), filter 0.18s ease;
-}
-
-.hawk-link:hover {
-  transform: scale(1.06);
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.18));
-}
-
-.hawk-link:active {
-  transform: scale(0.98);
+  cursor: pointer;
+  will-change: transform;
+  outline-offset: 6px;
 }
 
 .hawk-face {
   display: block;
-  width: min(320px, 68vw);
+  width: clamp(120px, 18vw, 220px);
   height: auto;
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.14));
   user-select: none;
   -webkit-user-drag: none;
+  filter: drop-shadow(0 0 18px var(--glow, rgba(216, 180, 254, 0.7)));
+  transition: transform 0.16s ease, filter 0.2s ease;
+}
+
+.hawk-link:hover .hawk-face {
+  transform: scale(1.07);
+}
+
+.hawk-link:active .hawk-face {
+  transform: scale(0.96);
+}
+
+.hawk-link.corner-hit .hawk-face {
+  animation: cornerPop 0.6s ease;
+}
+
+@keyframes cornerPop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.18) rotate(12deg); }
+  70% { transform: scale(0.96) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
